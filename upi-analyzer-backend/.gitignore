@@ -1,0 +1,15 @@
+target/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+*.class
+*.jar
+*.war
+*.ear
+*.log
+.DS_Store
+.env
+.env.local
+node_modules/

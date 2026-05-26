@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: upi-analyzer-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: upi_analyzer
+      MYSQL_USER: upi_user
+      MYSQL_PASSWORD: Engineer@#4599
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - upi-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build:
+      context: ./upi-analyzer-backend
+      dockerfile: Dockerfile
+    container_name: upi-analyzer-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/upi_analyzer
+      SPRING_DATASOURCE_USERNAME: upi_user
+      SPRING_DATASOURCE_PASSWORD: Engineer@#4599
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - upi-network
+
+  frontend:
+    build:
+      context: ./upi-analyzer-frontend
+      dockerfile: Dockerfile
+    container_name: upi-analyzer-frontend
+    environment:
+      REACT_APP_API_URL: http://localhost:8080/api
+      REACT_APP_WS_URL: ws://localhost:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - upi-network
+
+volumes:
+  mysql_data:
+
+networks:
+  upi-network:
+    driver: bridge

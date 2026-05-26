@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: upi-analyzer
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/upi_analyzer}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+  mvc:
+    cors:
+      allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
+      allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+      allowed-headers: "*"
+      allow-credentials: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+  ssl:
+    enabled: ${SSL_ENABLED:false}
+    key-store: ${SSL_KEYSTORE_PATH}
+    key-store-password: ${SSL_KEYSTORE_PASSWORD}
+    key-store-type: PKCS12
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change_this_to_a_very_long_random_secret_key_with_at_least_64_ascii_chars_for_hs512}
+    expiration: ${JWT_EXPIRATION:86400000}
+    refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+  fraud:
+    high-risk-threshold: 0.7
+    medium-risk-threshold: 0.4
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    com.upianalyzer: INFO
+  file:
+    name: logs/upi-analyzer.log
+    max-size: 10MB
+    max-history: 10

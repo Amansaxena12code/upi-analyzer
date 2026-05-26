@@ -1,0 +1,13 @@
+package com.upianalyzer.entity;
+
+public enum AlertType {
+    SUSPICIOUS_ACTIVITY,
+    FRAUD_DETECTED,
+    FAILED_TRANSACTION,
+    DELAYED_TRANSACTION,
+    UNUSUAL_PATTERN,
+    HIGH_FREQUENCY,
+    HIGH_AMOUNT,
+    NEW_DEVICE,
+    LOCATION_MISMATCH
+}

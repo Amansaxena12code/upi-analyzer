@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: upi-analyzer
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/upi_analyzer}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  mvc:
+    cors:
+      allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
+      allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+      allowed-headers: "*"
+      allow-credentials: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change_this_to_a_very_long_random_secret_key_with_at_least_64_ascii_chars_for_hs512}
+    expiration: ${JWT_EXPIRATION:86400000}
+    refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+  fraud:
+    high-risk-threshold: ${FRAUD_HIGH_RISK_THRESHOLD:0.7}
+    medium-risk-threshold: ${FRAUD_MEDIUM_RISK_THRESHOLD:0.4}
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
+    com.upianalyzer: ${APP_LOG_LEVEL:DEBUG}
